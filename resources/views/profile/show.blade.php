@@ -403,7 +403,8 @@
         transition: color 0.15s;
     }
     .mbn-link.active, .mbn-link:hover { color: var(--khaki-darker); }
-    .mbn-icon { font-size: 1.18rem; }
+    .mbn-icon { font-size: 1.18rem; display: inline-flex; align-items: center; justify-content: center; }
+    .mbn-icon svg { display: block; }
     .mbn-fab-wrap {
         position: relative;
         top: -12px;
@@ -526,7 +527,10 @@
 
             <div class="mob-detail-list">
                 <div class="mob-detail-item">
-                    <span class="mob-detail-label">👤 Nama Lengkap</span>
+                    <span class="mob-detail-label">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-2px; margin-right:4px; color:var(--khaki-primary);"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        Nama Lengkap
+                    </span>
                     <span class="mob-detail-val">{{ $user->name }}</span>
                 </div>
 
@@ -577,7 +581,14 @@
     {{-- Bottom Nav --}}
     <nav class="mob-bottom-nav">
         <a class="mbn-link" href="{{ route('masyarakat.dashboard') }}">
-            <span class="mbn-icon">🏠</span>
+            <span class="mbn-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+            </span>
             <span>Beranda</span>
         </a>
         <a class="mbn-link" href="{{ route('masyarakat.permohonan.create') }}">
@@ -592,7 +603,12 @@
             <span>Riwayat</span>
         </a>
         <a class="mbn-link active" href="{{ route('profil') }}">
-            <span class="mbn-icon">👤</span>
+            <span class="mbn-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </span>
             <span>Profil</span>
         </a>
     </nav>

@@ -233,27 +233,45 @@
         gap: 10px;
     }
     .mob-brand-mark {
-        width: 40px;
-        height: 40px;
-        background: rgba(255, 255, 255, 0.22);
-        border: 1.5px solid rgba(255, 255, 255, 0.4);
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-        font-weight: 900;
-        font-size: 1.25rem;
-        color: #ffffff;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        width: 28px;
+        height: 36px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: none;
+        padding: 0;
+        flex-shrink: 0;
+    }
+    .mob-brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    }
+    .mob-brand-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     }
     .mob-brand-text h1 {
-        font-size: 1rem;
+        font-size: 1.15rem;
         font-weight: 800;
-        letter-spacing: 0.02em;
-        line-height: 1.2;
+        letter-spacing: 0.03em;
+        line-height: 1.1;
+        margin: 0;
+        white-space: nowrap;
     }
     .mob-brand-text p {
-        font-size: 0.68rem;
+        font-size: 0.72rem;
+        font-weight: 600;
         opacity: 0.92;
+        margin: 2px 0 0;
+        line-height: 1.15;
+        white-space: nowrap;
     }
     .mob-user-badge {
         display: inline-flex;
@@ -270,6 +288,13 @@
         cursor: pointer;
         max-width: 155px;
         transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+    }
+    .mob-user-badge-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        flex-shrink: 0;
     }
     .mob-user-badge:hover,
     .mob-user-badge:focus-visible {
@@ -647,7 +672,8 @@
         transition: color 0.15s;
     }
     .mbn-link.active { color: var(--khaki-primary); }
-    .mbn-icon { font-size: 1.25rem; line-height: 1; }
+    .mbn-icon { font-size: 1.25rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+    .mbn-icon svg { display: block; }
 
     .mbn-fab-wrap {
         flex: 1;
@@ -760,14 +786,21 @@
     <header class="mob-header">
     <div class="mob-header-top">
             <div class="mob-brand">
-                <div class="mob-brand-mark">P</div>
+                <div class="mob-brand-mark">
+                    <img src="{{ asset('images/logo-karawang-transparent.png') }}" alt="Logo Kecamatan Jatisari">
+                </div>
                 <div class="mob-brand-text">
-                    <h1>PATEN SPACE</h1>
+                    <h1>PATENSPACE</h1>
                     <p>Kecamatan Jatisari</p>
                 </div>
             </div>
             <a href="{{ route('profil') }}" class="mob-user-badge" title="Lihat Profil {{ auth()->user()->name }}">
-                <span>👤</span>
+                <span class="mob-user-badge-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </span>
                 <span class="mob-user-badge-name">{{ auth()->user()->name }}</span>
             </a>
         </div>
@@ -995,7 +1028,14 @@
     {{-- Bottom Navigation Bar Aplikasi --}}
     <nav class="mob-bottom-nav">
         <a class="mbn-link active" href="{{ route('masyarakat.dashboard') }}">
-            <span class="mbn-icon">🏠</span>
+            <span class="mbn-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+            </span>
             <span>Beranda</span>
         </a>
         <a class="mbn-link" href="{{ route('masyarakat.permohonan.create') }}">
@@ -1010,7 +1050,12 @@
             <span>Riwayat</span>
         </a>
         <a class="mbn-link" href="{{ route('profil') }}">
-            <span class="mbn-icon">👤</span>
+            <span class="mbn-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </span>
             <span>Profil</span>
         </a>
     </nav>

@@ -364,7 +364,8 @@
         font-size: 0.65rem; font-weight: 700; transition: color 0.15s;
     }
     .mbn-link.active { color: var(--khaki-primary); }
-    .mbn-icon { font-size: 1.25rem; line-height: 1; }
+    .mbn-icon { font-size: 1.25rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+    .mbn-icon svg { display: block; }
     .mbn-fab-wrap { flex: 1; display: flex; justify-content: center; text-decoration: none; }
     .mbn-fab {
         width: 48px; height: 48px;
@@ -603,7 +604,14 @@
     {{-- Bottom Navigation Bar --}}
     <nav class="mob-bottom-nav">
         <a class="mbn-link" href="{{ route('masyarakat.dashboard') }}">
-            <span class="mbn-icon">🏠</span>
+            <span class="mbn-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+            </span>
             <span>Beranda</span>
         </a>
         <a class="mbn-link" href="{{ route('masyarakat.permohonan.create') }}">
@@ -618,7 +626,12 @@
             <span>Riwayat</span>
         </a>
         <a class="mbn-link" href="{{ route('profil') }}">
-            <span class="mbn-icon">👤</span>
+            <span class="mbn-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </span>
             <span>Profil</span>
         </a>
     </nav>
