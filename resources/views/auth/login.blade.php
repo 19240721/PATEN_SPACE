@@ -870,9 +870,8 @@
                     <a href="{{ route('login') }}" style="color: #796743; font-size: 0.74rem; font-weight: 700; text-decoration: none;">Login Petugas / Camat &rarr;</a>
                 </div>
             @else
-                <p class="login-help">Login khusus operator dan camat. Untuk akun masyarakat, silakan <a href="{{ route('masyarakat.dashboard') }}">login akun masyarakat</a> (langsung ke dashboard tanpa harus memasukkan akun).</p>
-                <div style="margin-top: 14px; text-align: center;">
-                    <a href="{{ route('masyarakat.dashboard') }}" style="display: inline-block; background: #8a6c42; color: #ffffff; padding: 10px 18px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: background 0.2s;">
+                <div style="margin-top: 18px; text-align: center;">
+                    <a href="{{ route('masyarakat.dashboard') }}" style="display: inline-block; width: 100%; box-sizing: border-box; background: #8a6c42; color: #ffffff; padding: 12px 18px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15); text-align: center; transition: background 0.2s;">
                         🌐 Buka Dashboard Masyarakat (Tanpa Login) &rarr;
                     </a>
                 </div>
