@@ -11,21 +11,27 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     if (Auth::check()) {
-        Auth::logout();
-        request()->session()->invalidate();
-        request()->session()->regenerateToken();
+        return match (Auth::user()->role) {
+            'camat' => redirect()->route('camat.dashboard'),
+            'masyarakat' => redirect()->route('masyarakat.dashboard'),
+            default => redirect()->route('petugas.dashboard'),
+        };
     }
 
-    return redirect()->route('login');
+    return redirect()->route('masyarakat.dashboard');
 });
 
 Route::get('/dashboard', function () {
+    if (!Auth::check()) {
+        return redirect()->route('masyarakat.dashboard');
+    }
+
     return match (Auth::user()->role) {
         'masyarakat' => redirect()->route('masyarakat.dashboard'),
         'camat' => redirect()->route('camat.dashboard'),
         default => redirect()->route('petugas.dashboard'),
     };
-})->middleware('auth')->name('dashboard');
+})->name('dashboard');
 
 Route::get('/permohonan', function () {
     if (!Auth::check()) {

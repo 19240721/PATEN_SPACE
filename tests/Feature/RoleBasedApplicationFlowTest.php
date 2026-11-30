@@ -203,15 +203,28 @@ class RoleBasedApplicationFlowTest extends TestCase
         $this->actingAs($camat)->get(route('dashboard'))->assertRedirect(route('camat.dashboard'));
     }
 
-    public function test_visiting_home_always_clears_an_existing_login_and_redirects_to_login(): void
+    public function test_visiting_home_redirects_based_on_user_role(): void
     {
         $citizen = User::factory()->create(['role' => 'masyarakat']);
+        $petugas = User::factory()->create(['role' => 'petugas']);
+        $camat = User::factory()->create(['role' => 'camat']);
 
         $this->actingAs($citizen)
             ->get('/')
-            ->assertRedirect(route('login'));
+            ->assertRedirect(route('masyarakat.dashboard'));
 
-        $this->assertGuest();
+        $this->actingAs($petugas)
+            ->get('/')
+            ->assertRedirect(route('petugas.dashboard'));
+
+        $this->actingAs($camat)
+            ->get('/')
+            ->assertRedirect(route('camat.dashboard'));
+
+        auth()->logout();
+
+        $this->get('/')
+            ->assertRedirect(route('masyarakat.dashboard'));
     }
 
     public function test_legacy_operator_role_can_open_the_petugas_dashboard(): void

@@ -12,10 +12,10 @@ class SplashScreenTest extends TestCase
         $this->assertFileExists(public_path('images/logo-paten-space-full.png'));
     }
 
-    public function test_root_url_redirects_to_login(): void
+    public function test_root_url_redirects_to_masyarakat_dashboard(): void
     {
         $response = $this->get('/');
-        $response->assertRedirect(route('login'));
+        $response->assertRedirect(route('masyarakat.dashboard'));
     }
 
     public function test_login_page_renders_splash_screen_and_elements(): void
