@@ -37,6 +37,7 @@ class RoleBasedApplicationFlowTest extends TestCase
         $staffLogin = $this->get(route('login'));
         $staffLogin->assertOk()
             ->assertSee('Login khusus operator dan camat')
+            ->assertSee(route('masyarakat.dashboard'))
             ->assertDontSee('citizen-login-page')
             ->assertDontSee(route('account.register'));
 
@@ -44,6 +45,7 @@ class RoleBasedApplicationFlowTest extends TestCase
         $citizenLogin->assertOk()
             ->assertSee(route('account.register'))
             ->assertSee(route('login.citizen.store'))
+            ->assertSee(route('masyarakat.dashboard'))
             ->assertSee('citizen-login-page');
 
         $citizenRegistration = $this->get(route('account.register'));
