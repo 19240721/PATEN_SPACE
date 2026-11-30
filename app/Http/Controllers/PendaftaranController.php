@@ -95,9 +95,39 @@ class PendaftaranController extends Controller
 
     public function citizenDashboard(Request $request)
     {
-        $pendaftarans = Pendaftaran::where('user_id', $request->user()->id)
-            ->latest('tanggal_daftar')
-            ->get();
+        $user = $request->user();
+
+        if ($user && in_array($user->role, ['petugas', 'operator', 'admin', 'camat'], true)) {
+            return redirect()->route(match ($user->role) {
+                'camat' => 'camat.dashboard',
+                default => 'petugas.dashboard',
+            });
+        }
+
+        if ($user) {
+            $pendaftarans = Pendaftaran::where('user_id', $user->id)
+                ->latest('tanggal_daftar')
+                ->latest('id')
+                ->get();
+
+            $hasSubmittedToday = Pendaftaran::where(function ($query) use ($user) {
+                $query->where('user_id', $user->id);
+                if (!empty($user->nik)) {
+                    $query->orWhere(function ($q) use ($user) {
+                        $q->where('nik', $user->nik)
+                          ->where('intake_source', 'masyarakat');
+                    });
+                }
+            })
+            ->where(function ($query) {
+                $query->whereDate('tanggal_daftar', now()->toDateString())
+                      ->orWhereDate('created_at', now()->toDateString());
+            })
+            ->exists();
+        } else {
+            $pendaftarans = collect();
+            $hasSubmittedToday = false;
+        }
 
         $stats = [
             'total' => $pendaftarans->count(),
@@ -107,14 +137,36 @@ class PendaftaranController extends Controller
             'ditolak' => $pendaftarans->where('status', 'Ditolak')->count(),
         ];
 
-        return view('masyarakat.dashboard', compact('pendaftarans', 'stats'));
+        return view('masyarakat.dashboard', compact('pendaftarans', 'stats', 'hasSubmittedToday'));
     }
 
     public function citizenCreate(Request $request)
     {
+        $user = $request->user();
+        if (!$user) {
+            return redirect()->guest(route('login.citizen'))
+                ->with('warning', 'Silakan masuk atau login terlebih dahulu untuk mengajukan permohonan layanan.');
+        }
+
+        $hasSubmittedToday = Pendaftaran::where(function ($query) use ($user) {
+            $query->where('user_id', $user->id);
+            if (!empty($user->nik)) {
+                $query->orWhere(function ($q) use ($user) {
+                    $q->where('nik', $user->nik)
+                      ->where('intake_source', 'masyarakat');
+                });
+            }
+        })
+        ->where(function ($query) {
+            $query->whereDate('tanggal_daftar', now()->toDateString())
+                  ->orWhereDate('created_at', now()->toDateString());
+        })
+        ->exists();
+
         return view('masyarakat.permohonan', [
             'isCitizen' => true,
-            'citizen' => $request->user(),
+            'citizen' => $user,
+            'hasSubmittedToday' => $hasSubmittedToday,
         ]);
     }
 
@@ -188,6 +240,32 @@ class PendaftaranController extends Controller
     public function store(Request $request)
     {
         $isCitizen = $request->user()->role === 'masyarakat';
+
+        if ($isCitizen) {
+            $alreadySubmittedToday = Pendaftaran::where(function ($query) use ($request) {
+                $query->where('user_id', $request->user()->id);
+                if ($request->filled('nik')) {
+                    $query->orWhere(function ($q) use ($request) {
+                        $q->where('nik', $request->input('nik'))
+                            ->where('intake_source', 'masyarakat');
+                    });
+                }
+            })
+            ->where(function ($query) {
+                $query->whereDate('tanggal_daftar', now()->toDateString())
+                      ->orWhereDate('created_at', now()->toDateString());
+            })
+            ->exists();
+
+            if ($alreadySubmittedToday) {
+                return back()
+                    ->withInput()
+                    ->withErrors([
+                        'limit' => 'Anda sudah mengajukan 1 permohonan hari ini. Setiap masyarakat hanya boleh mengajukan 1 permohonan setiap harinya.',
+                    ]);
+            }
+        }
+
         $request->merge([
             'tanggal_lahir' => $this->normalizeManualDate($request->input('tanggal_lahir')),
         ]);

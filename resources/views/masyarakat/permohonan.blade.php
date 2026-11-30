@@ -930,6 +930,18 @@
     {{-- Form Body --}}
     <div class="mob-body">
 
+        @if($hasSubmittedToday ?? false)
+            <div style="background:#fffbeb;border:1.5px solid #fde68a;color:#92400e;border-radius:12px;padding:14px 16px;font-size:0.8rem;margin-bottom:14px;">
+                <strong>⚠️ Batas Pengajuan Harian Tercapai</strong>
+                <p style="margin:4px 0 8px;font-size:0.75rem;line-height:1.4;">
+                    Anda sudah mengajukan 1 permohonan hari ini. Berdasarkan ketentuan, setiap masyarakat hanya diperbolehkan mengajukan <strong>1 permohonan setiap harinya</strong>. Anda dapat mengajukan kembali besok.
+                </p>
+                <a href="{{ route('masyarakat.riwayat') }}" style="display:inline-block;background:var(--khaki-primary);color:#fff;padding:7px 14px;border-radius:8px;font-size:0.74rem;font-weight:700;text-decoration:none;">
+                    Lihat Riwayat Pengajuan
+                </a>
+            </div>
+        @endif
+
         @if($errors->any())
             <div style="background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;border-radius:12px;padding:12px 14px;font-size:0.78rem;margin-bottom:14px;">
                 <strong>⚠️ Mohon periksa kembali isian:</strong>
@@ -1934,7 +1946,7 @@
                     @error('documents.*')<p class="mob-error">{{ $message }}</p> @enderror
                 </div>
 
-                <button type="submit" class="mob-submit" id="mob-submit-btn">
+                <button type="submit" class="mob-submit" id="mob-submit-btn" {{ ($hasSubmittedToday ?? false) ? 'disabled style=opacity:0.6;cursor:not-allowed;' : '' }}>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>

@@ -795,6 +795,10 @@
                 <div class="login-success">{{ session('status') }}</div>
             @endif
 
+            @if (session('warning'))
+                <div class="login-error" style="background:#fffbeb;color:#b45309;border:1px solid #fde68a;">{{ session('warning') }}</div>
+            @endif
+
             <form action="{{ $citizenLogin ? route('login.citizen.store') : route('login.store') }}" method="POST" autocomplete="off">
                 @csrf
 
@@ -909,7 +913,7 @@
         const splash = document.getElementById('paten-splash');
         if (!splash) return;
 
-        @if ((isset($errors) && $errors->any()) || session('status') || old('email'))
+        @if ((isset($errors) && $errors->any()) || session('status') || session('warning') || old('email'))
             splash.style.display = 'none';
             return;
         @endif

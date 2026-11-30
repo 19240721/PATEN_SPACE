@@ -12,6 +12,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->redirectGuestsTo(function (\Illuminate\Http\Request $request) {
+            if ($request->is('masyarakat*') || $request->is('permohonan*')) {
+                session()->flash('warning', 'Silakan masuk atau login terlebih dahulu untuk mengajukan permohonan layanan.');
+                return route('login.citizen');
+            }
+            return route('login');
+        });
         $middleware->alias([
             'role' => EnsureRole::class,
         ]);

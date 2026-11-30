@@ -75,8 +75,9 @@ Route::middleware(['auth', 'role:petugas'])->prefix('petugas')->name('account.us
     Route::post('/akun-baru', [UserAccountController::class, 'store'])->name('store');
 });
 
+Route::get('/masyarakat/dashboard', [PendaftaranController::class, 'citizenDashboard'])->name('masyarakat.dashboard');
+
 Route::middleware(['auth', 'role:masyarakat'])->prefix('masyarakat')->name('masyarakat.')->group(function () {
-    Route::get('/dashboard', [PendaftaranController::class, 'citizenDashboard'])->name('dashboard');
     Route::get('/riwayat', [PendaftaranController::class, 'citizenRiwayat'])->name('riwayat');
     Route::get('/permohonan', [PendaftaranController::class, 'citizenCreate'])->name('permohonan.create');
     Route::post('/permohonan', [PendaftaranController::class, 'store'])->name('permohonan.store');

@@ -91,7 +91,7 @@ class AuthController extends Controller
         }
 
         $request->session()->regenerate();
-        return redirect()->route($this->dashboardRouteForAuthenticatedUser());
+        return redirect()->intended(route($this->dashboardRouteForAuthenticatedUser()));
     }
 
     // ---------- Registration ----------

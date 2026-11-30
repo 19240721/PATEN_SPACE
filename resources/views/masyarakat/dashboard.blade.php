@@ -794,6 +794,7 @@
                     <p>Kecamatan Jatisari</p>
                 </div>
             </div>
+            @auth
             <a href="{{ route('profil') }}" class="mob-user-badge" title="Lihat Profil {{ auth()->user()->name }}">
                 <span class="mob-user-badge-icon">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -803,18 +804,34 @@
                 </span>
                 <span class="mob-user-badge-name">{{ auth()->user()->name }}</span>
             </a>
+            @else
+            <a href="{{ route('login.citizen') }}" class="mob-user-badge" title="Masuk / Login Akun">
+                <span class="mob-user-badge-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10 17 15 12 10 7"></polyline>
+                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                    </svg>
+                </span>
+                <span class="mob-user-badge-name">Masuk</span>
+            </a>
+            @endauth
         </div>
 
         <div class="mob-greeting">
             <div class="mob-greeting-sub">Selamat datang,</div>
-            <div class="mob-greeting-name">{{ auth()->user()->name }}</div>
+            <div class="mob-greeting-name">{{ auth()->user()?->name ?? 'Warga Masyarakat' }}</div>
             <div class="mob-header-footer">
                 <div class="mob-date-badge">
                     <span>📅</span>
                     <span>{{ now()->translatedFormat('l, d F Y') }}</span>
                 </div>
                 <div class="mob-status-pill-head">
-                    {{ $stats['total'] }} Pengajuan Berkas
+                    @auth
+                        {{ $stats['total'] }} Pengajuan Berkas
+                    @else
+                        Pelayanan Online
+                    @endauth
                 </div>
             </div>
 
@@ -847,6 +864,30 @@
     {{-- Area Konten yang Bisa di-Scroll di Bawah Header --}}
     <div class="mob-scroll-area">
     <main class="mob-content">
+
+        @guest
+        <div style="background: linear-gradient(135deg, #fdfbf7 0%, #f7f3e8 100%); border: 1.5px dashed var(--khaki-primary); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+            <div style="font-size: 0.76rem; color: #5c4728; line-height: 1.35;">
+                <strong>Halo, Warga Jatisari!</strong><br>
+                Pilih layanan yang Anda perlukan di bawah. Anda akan diarahkan untuk login terlebih dahulu sebelum mengisi formulir.
+            </div>
+            <a href="{{ route('login.citizen') }}" style="background: var(--khaki-primary); color: #fff; padding: 7px 12px; border-radius: 8px; font-size: 0.74rem; font-weight: 700; text-decoration: none; white-space: nowrap;">
+                Masuk
+            </a>
+        </div>
+        @endguest
+
+        @auth
+        @if($hasSubmittedToday ?? false)
+        <div style="background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 10px;">
+            <span style="font-size: 1.25rem; line-height: 1;">ℹ️</span>
+            <div style="font-size: 0.76rem; color: #92400e; line-height: 1.35;">
+                <strong>Batas Pengajuan Harian Tercapai</strong><br>
+                Anda sudah mengajukan 1 permohonan hari ini. Setiap warga dibatasi maksimal <strong>1 pengajuan per hari</strong>. Pengajuan baru dapat dilakukan kembali besok.
+            </div>
+        </div>
+        @endif
+        @endauth
 
         {{-- Aksi Cepat --}}
         <div>
@@ -1012,11 +1053,19 @@
                 @empty
                     <div style="background:#fff;border-radius:16px;padding:30px 16px;text-align:center;border:1px solid var(--khaki-border);color:#78716c;">
                         <div style="font-size:2rem;margin-bottom:8px;">📋</div>
-                        <div style="font-size:0.88rem;font-weight:700;color:#292524;">Belum Ada Permohonan</div>
-                        <p style="font-size:0.75rem;margin:4px 0 14px;">Silakan pilih jenis layanan di atas untuk mengajukan berkas kependudukan Anda.</p>
-                        <a href="{{ route('masyarakat.permohonan.create') }}" style="display:inline-block;background:var(--khaki-primary);color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-size:0.82rem;font-weight:700;">
-                            + Ajukan Permohonan Sekarang
-                        </a>
+                        @guest
+                            <div style="font-size:0.88rem;font-weight:700;color:#292524;">Layanan Mandiri Online</div>
+                            <p style="font-size:0.75rem;margin:4px 0 14px;">Silakan pilih jenis layanan di atas untuk mengajukan berkas Anda secara online.</p>
+                            <a href="{{ route('login.citizen') }}" style="display:inline-block;background:var(--khaki-primary);color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-size:0.82rem;font-weight:700;">
+                                Masuk untuk Mengajukan
+                            </a>
+                        @else
+                            <div style="font-size:0.88rem;font-weight:700;color:#292524;">Belum Ada Permohonan</div>
+                            <p style="font-size:0.75rem;margin:4px 0 14px;">Silakan pilih jenis layanan di atas untuk mengajukan berkas kependudukan Anda.</p>
+                            <a href="{{ route('masyarakat.permohonan.create') }}" style="display:inline-block;background:var(--khaki-primary);color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-size:0.82rem;font-weight:700;">
+                                + Ajukan Permohonan Sekarang
+                            </a>
+                        @endguest
                     </div>
                 @endforelse
             </div>
@@ -1049,14 +1098,14 @@
             <span class="mbn-icon">📋</span>
             <span>Riwayat</span>
         </a>
-        <a class="mbn-link" href="{{ route('profil') }}">
+        <a class="mbn-link" href="{{ auth()->check() ? route('profil') : route('login.citizen') }}">
             <span class="mbn-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                     <circle cx="12" cy="7" r="4"></circle>
                 </svg>
             </span>
-            <span>Profil</span>
+            <span>{{ auth()->check() ? 'Profil' : 'Masuk' }}</span>
         </a>
     </nav>
 

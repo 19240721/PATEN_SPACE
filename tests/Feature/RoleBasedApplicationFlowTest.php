@@ -500,4 +500,48 @@ class RoleBasedApplicationFlowTest extends TestCase
             ->assertSee('mob-bottom-nav', false)
             ->assertSee('Sandy Aulia');
     }
+
+    public function test_guest_can_access_citizen_dashboard_and_is_redirected_to_citizen_login_when_choosing_service(): void
+    {
+        $response = $this->get(route('masyarakat.dashboard'));
+        $response->assertOk()
+            ->assertSee('PATENSPACE')
+            ->assertSee(route('login.citizen'))
+            ->assertSee('Masuk');
+
+        $serviceResponse = $this->get(route('masyarakat.permohonan.create', ['jenis_layanan' => 'KTP']));
+        $serviceResponse->assertRedirect(route('login.citizen'));
+    }
+
+    public function test_citizen_can_only_submit_one_application_per_day(): void
+    {
+        $citizen = User::factory()->create([
+            'nik' => '3215000000009999',
+            'role' => 'masyarakat',
+        ]);
+
+        $payload = [
+            'nama_lengkap' => 'Warga Satu',
+            'nik' => '3215000000009999',
+            'jalan' => 'Jl. Jatisari No. 1',
+            'rt' => '01',
+            'rw' => '02',
+            'desa' => 'Jatisari',
+            'kecamatan' => 'Jatisari',
+            'jenis_layanan' => 'KTP',
+            'no_telepon' => '081234567890',
+            'tanggal_daftar' => now()->toDateString(),
+        ];
+
+        // First submission succeeds
+        $firstResponse = $this->actingAs($citizen)->post(route('masyarakat.permohonan.store'), $payload);
+        $firstResponse->assertRedirect();
+
+        // Second submission on the same day is rejected
+        $secondResponse = $this->actingAs($citizen)->post(route('masyarakat.permohonan.store'), [
+            ...$payload,
+            'jenis_layanan' => 'KK',
+        ]);
+        $secondResponse->assertSessionHasErrors('limit');
+    }
 }
