@@ -231,9 +231,9 @@ class PendaftaranTest extends TestCase
         $response->assertSee('Laporan Pelayanan');
         $response->assertSee('Menu Utama');
         $response->assertSee('Data dan Laporan');
-        $response->assertSee('<details class="service-menu" open>', false);
+        $response->assertDontSee('<details class="service-menu" open>', false);
         $response->assertSee('<a href="'.route('laporan').'" class="nav-item active" aria-current="page">', false);
-        foreach (['Dashboard', 'Pendaftaran Baru', 'Daftar Permohonan', 'Semua Data', 'PRR / KTP Baru', 'Kartu Keluarga'] as $menuItem) {
+        foreach (['Dashboard', 'Pendaftaran Baru', 'Daftar Permohonan', 'Semua Data'] as $menuItem) {
             $response->assertSee($menuItem);
         }
         $response->assertSee('Rudi Hartono');

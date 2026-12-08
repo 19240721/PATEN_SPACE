@@ -16,14 +16,6 @@
             <a href="{{ route('petugas.permohonan.index') }}" class="nav-item"><span>▣</span> Daftar Permohonan @if(($newFromCitizen ?? 0) > 0)<span class="nav-counter">{{ $newFromCitizen }}</span>@endif</a>
             <a href="{{ route('pendaftaran.index') }}" class="nav-item"><span>▥</span> Semua Data</a>
             <a href="{{ route('laporan') }}" class="nav-item"><span>▥</span> Data dan Laporan</a>
-            <details class="service-menu" open>
-                <summary class="nav-item service-menu-toggle"><span>▤</span> Jenis Layanan <span class="menu-chevron">⌄</span></summary>
-                <div class="service-submenu">
-                    @foreach ($services as $slug => $option)
-                        <a href="{{ route('pelayanan.index', $slug) }}" class="nav-item service-nav-item {{ $slug === $serviceSlug ? 'active' : '' }}">{{ $option['title'] }}</a>
-                    @endforeach
-                </div>
-            </details>
         </nav>
         <a href="{{ route('account.profile') }}" class="sidebar-profile sidebar-profile-link" aria-label="Buka profil {{ auth()->user()->name }}">
             <span class="profile-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>

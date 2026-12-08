@@ -21,14 +21,6 @@
             </a>
             <a href="{{ route('pendaftaran.index') }}" class="nav-item"><span>📋</span> Semua Data</a>
             <a href="{{ route('laporan') }}" class="nav-item"><span>▥</span> Data dan Laporan</a>
-            <details class="service-menu" open>
-                <summary class="nav-item service-menu-toggle"><span>▤</span> Jenis Layanan <span class="menu-chevron">⌄</span></summary>
-                <div class="service-submenu">
-                    @foreach ($services as $service)
-                        <a href="{{ route('pendaftaran.create', ['jenis_layanan' => $service['type']]) }}" class="nav-item service-nav-item">{{ $service['title'] }}</a>
-                    @endforeach
-                </div>
-            </details>
         </nav>
         <a href="{{ route('profil') }}" class="sidebar-profile sidebar-profile-link" aria-label="Buka profil {{ auth()->user()->name }}">
             @if(auth()->user()?->foto_profil_url)

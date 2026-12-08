@@ -242,13 +242,13 @@ class RoleBasedApplicationFlowTest extends TestCase
     public function test_dashboard_and_incoming_requests_share_the_same_staff_navigation(): void
     {
         $petugas = User::factory()->create(['role' => 'petugas']);
-        $menuItems = ['Dashboard', 'Pendaftaran Baru', 'Daftar Permohonan', 'Semua Data', 'Data dan Laporan', 'PRR / KTP Baru'];
+        $menuItems = ['Dashboard', 'Pendaftaran Baru', 'Daftar Permohonan', 'Semua Data', 'Data dan Laporan'];
 
         $dashboard = $this->actingAs($petugas)->get(route('petugas.dashboard'));
         $dashboard->assertOk();
         $dashboard->assertSee('Menu Utama');
-        $dashboard->assertSee('<details class="service-menu" open>', false);
-        $dashboard->assertSee('<summary class="nav-item service-menu-toggle">', false);
+        $dashboard->assertDontSee('<details class="service-menu" open>', false);
+        $dashboard->assertDontSee('<summary class="nav-item service-menu-toggle">', false);
         foreach ($menuItems as $menuItem) {
             $dashboard->assertSee($menuItem);
         }
@@ -256,8 +256,8 @@ class RoleBasedApplicationFlowTest extends TestCase
         $incomingRequests = $this->get(route('petugas.permohonan.index'));
         $incomingRequests->assertOk();
         $incomingRequests->assertSee('Menu Utama');
-        $incomingRequests->assertSee('<details class="service-menu" open>', false);
-        $incomingRequests->assertSee('<summary class="nav-item service-menu-toggle">', false);
+        $incomingRequests->assertDontSee('<details class="service-menu" open>', false);
+        $incomingRequests->assertDontSee('<summary class="nav-item service-menu-toggle">', false);
         foreach ($menuItems as $menuItem) {
             $incomingRequests->assertSee($menuItem);
         }
@@ -266,7 +266,7 @@ class RoleBasedApplicationFlowTest extends TestCase
         $allData->assertOk();
         $allData->assertSee('Menu Utama');
         $allData->assertSee('<a href="'.route('pendaftaran.index').'" class="nav-item active" aria-current="page">', false);
-        $allData->assertSee('<details class="service-menu" open>', false);
+        $allData->assertDontSee('<details class="service-menu" open>', false);
         foreach ($menuItems as $menuItem) {
             $allData->assertSee($menuItem);
         }
@@ -436,7 +436,7 @@ class RoleBasedApplicationFlowTest extends TestCase
         $detailResponse->assertOk()
             ->assertSee(route('petugas.permohonan.formulir', $application))
             ->assertSee('dashboard-page')
-            ->assertSee('<details class="service-menu" open>', false)
+            ->assertDontSee('<details class="service-menu" open>', false)
             ->assertSee('Daftar Permohonan');
 
         // Test PDF streaming if DomPDF installed, otherwise renders printable view
@@ -558,5 +558,39 @@ class RoleBasedApplicationFlowTest extends TestCase
             'jenis_layanan' => 'KK',
         ]);
         $secondResponse->assertSessionHasErrors('limit');
+    }
+
+    public function test_citizen_without_nik_can_submit_permohonan_even_if_nik_is_used_by_another_user(): void
+    {
+        User::factory()->create([
+            'nik' => '3214116909020002',
+            'role' => 'masyarakat',
+        ]);
+
+        $citizenWithoutNik = User::factory()->create([
+            'nik' => null,
+            'role' => 'masyarakat',
+        ]);
+
+        $response = $this->actingAs($citizenWithoutNik)->post(route('masyarakat.permohonan.store'), [
+            'nama_lengkap' => 'Pemohon Keluarga',
+            'nik' => '3214116909020002',
+            'jalan' => 'Jl. Jatisari No. 2',
+            'rt' => '01',
+            'rw' => '02',
+            'desa' => 'Jatisari',
+            'kecamatan' => 'Jatisari',
+            'jenis_layanan' => 'PRR',
+            'no_telepon' => '081234567891',
+            'tanggal_daftar' => now()->toDateString(),
+        ]);
+
+        $pendaftaran = Pendaftaran::where('nik', '3214116909020002')
+            ->where('jenis_layanan', 'PRR')
+            ->first();
+
+        $this->assertNotNull($pendaftaran);
+        $this->assertNull($citizenWithoutNik->fresh()->nik);
+        $response->assertRedirect(route('masyarakat.permohonan.success', $pendaftaran));
     }
 }

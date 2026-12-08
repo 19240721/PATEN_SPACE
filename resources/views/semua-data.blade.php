@@ -16,22 +16,6 @@
             <a href="{{ route('petugas.permohonan.index') }}" class="nav-item"><span>▣</span> Daftar Permohonan @if(($newFromCitizen ?? 0) > 0)<span class="nav-counter">{{ $newFromCitizen }}</span>@endif</a>
             <a href="{{ route('pendaftaran.index') }}" class="nav-item active" aria-current="page"><span>▥</span> Semua Data</a>
             <a href="{{ route('laporan') }}" class="nav-item"><span>▥</span> Data dan Laporan</a>
-            <details class="service-menu" open>
-                <summary class="nav-item service-menu-toggle"><span>▤</span> Jenis Layanan <span class="menu-chevron">⌄</span></summary>
-                <div class="service-submenu">
-                    @foreach ([
-                        ['type' => 'PRR', 'title' => 'PRR / KTP Baru'],
-                        ['type' => 'KTP', 'title' => 'KTP'],
-                        ['type' => 'KK', 'title' => 'Kartu Keluarga'],
-                        ['type' => 'Akta Lahir', 'title' => 'Akta Kelahiran'],
-                        ['type' => 'Akta Kematian', 'title' => 'Akta Kematian'],
-                        ['type' => 'Kedatangan', 'title' => 'Kedatangan'],
-                        ['type' => 'Pindah', 'title' => 'Pindah'],
-                    ] as $service)
-                        <a href="{{ route('pendaftaran.create', ['jenis_layanan' => $service['type']]) }}" class="nav-item service-nav-item">{{ $service['title'] }}</a>
-                    @endforeach
-                </div>
-            </details>
         </nav>
         <a href="{{ route('profil') }}" class="sidebar-profile sidebar-profile-link" aria-label="Buka profil {{ auth()->user()->name }}">
             @if(auth()->user()?->foto_profil_url)

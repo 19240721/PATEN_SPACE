@@ -65,11 +65,12 @@ class ProfileController extends Controller
             'phone' => ['required', 'string', 'max:30', 'regex:/^[0-9\+\-\s\(\)\.\/]+$/'],
             'foto_profil' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
             'name' => ['nullable', 'string', 'max:255'],
-            'nik' => ['nullable', 'string', 'max:20'],
+            'nik' => ['nullable', 'string', 'max:20', Rule::unique('users', 'nik')->ignore($user->id)],
         ], [
             'email.required' => 'Email akun tidak boleh kosong.',
             'email.email' => 'Format email tidak valid.',
             'email.unique' => 'Email sudah digunakan oleh akun lain.',
+            'nik.unique' => 'NIK sudah digunakan oleh akun lain.',
             'phone.required' => 'Nomor telepon tidak boleh kosong.',
             'phone.regex' => 'Format nomor telepon tidak valid. Gunakan format angka yang wajar.',
             'phone.max' => 'Nomor telepon maksimal 30 karakter.',

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pendaftaran;
+use App\Models\User;
 use App\Notifications\StatusPermohonanNotification;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -368,7 +369,13 @@ class PendaftaranController extends Controller
             $validated['petugas'] = null;
             $validated['tanggal_daftar'] = now()->toDateString();
             if (empty($request->user()->nik) && !empty($validated['nik'])) {
-                $request->user()->update(['nik' => $validated['nik']]);
+                $nikUsedByOther = User::where('nik', $validated['nik'])
+                    ->where('id', '!=', $request->user()->id)
+                    ->exists();
+
+                if (! $nikUsedByOther) {
+                    $request->user()->update(['nik' => $validated['nik']]);
+                }
             }
         } else {
             $validated['status'] = $validated['status'] ?? 'Baru';
