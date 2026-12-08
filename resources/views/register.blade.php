@@ -10,7 +10,7 @@
     <aside class="sidebar">
         <div class="brand-wrap" style="display: flex; align-items: center;">
             <div style="display: flex; align-items: center; gap: 10px;">
-                <div class="brand-mark">P</div>
+                <img src="{{ asset('images/logo-karawang-transparent.png') }}" alt="Logo Kecamatan Jatisari" class="brand-mark">
                 <div class="brand-text">
                     <div class="brand-title">PATEN SPACE</div>
                     <div class="brand-sub">Kecamatan Jatisari</div>

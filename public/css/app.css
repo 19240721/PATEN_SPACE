@@ -1204,9 +1204,10 @@ tr:last-child td { border-bottom: none; }
 }
 
 .form-page-shell .brand-mark {
-    border-radius: 8px;
-    background: rgba(199, 185, 145, .82);
+    border-radius: 0;
+    background: transparent;
     color: #5b4b2d;
+    object-fit: contain;
 }
 .form-page-shell .brand-title { color: #5b4b2d; }
 .form-page-shell .brand-sub { color: #665536; opacity: 1; }

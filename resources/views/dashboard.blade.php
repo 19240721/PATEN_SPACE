@@ -6,7 +6,7 @@
 <div class="app-shell">
     <aside class="sidebar dark-sidebar">
         <div class="brand-wrap">
-            <div class="brand-mark">P</div>
+            <img src="{{ asset('images/logo-karawang-transparent.png') }}" alt="Logo Kecamatan Jatisari" class="brand-mark">
             <div class="brand-text">
                 <div class="brand-title">PATEN SPACE</div>
                 <div class="brand-sub">Kecamatan Jatisari</div>
