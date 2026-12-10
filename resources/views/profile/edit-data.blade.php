@@ -5,7 +5,7 @@
 @section('content')
 @if (auth()->user()->role === 'masyarakat')
 {{-- ========================================================
-     TAMPILAN KHUSUS MASYARAKAT (MOBILE SMARTPHONE FRAME)
+     TAMPILAN KHUSUS MASYARAKAT (RESPONSIVE MOBILE & DESKTOP)
      ======================================================== --}}
 <style>
     :root {
@@ -57,52 +57,7 @@
         }
     }
 
-    /* ── Status Bar Ponsel ── */
-    .phone-status-bar {
-        width: 100%;
-        height: 38px;
-        min-height: 38px;
-        padding: 6px 16px 2px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 0.75rem;
-        font-weight: 700;
-        color: #ffffff;
-        background: var(--khaki-dark);
-        position: relative;
-        flex-shrink: 0;
-        z-index: 100;
-        user-select: none;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    }
-    .psb-clock { font-weight: 800; font-size: 0.82rem; letter-spacing: -0.02em; min-width: 44px; }
-    .psb-notch {
-        position: absolute; left: 50%; transform: translateX(-50%); top: 6px;
-        width: 96px; height: 22px; background: #17130e; border-radius: 12px;
-        display: flex; align-items: center; justify-content: center; gap: 10px;
-        box-shadow: inset 0 1px 2px rgba(0,0,0,0.6);
-    }
-    .psb-speaker { width: 32px; height: 3.5px; background: #2b251d; border-radius: 3px; }
-    .psb-camera-dot {
-        width: 8px; height: 8px; border-radius: 50%;
-        background: #0d1a2d; border: 1.5px solid #201a14;
-        box-shadow: inset 0 0 2px #3b82f6;
-    }
-    .psb-indicators { display: flex; align-items: center; gap: 6px; }
-    .psb-signal { display: inline-flex; align-items: center; gap: 2px; }
-    .psb-net-type { font-size: 0.65rem; font-weight: 900; line-height: 1; }
-    .psb-wifi { display: inline-flex; align-items: center; }
-    .psb-battery-unit { display: inline-flex; align-items: center; gap: 3px; }
-    .psb-battery-text { font-size: 0.68rem; font-weight: 800; }
-    .psb-battery-outline {
-        width: 22px; height: 11px; border: 1.5px solid #fff;
-        border-radius: 3.5px; padding: 1px; display: flex; align-items: center;
-    }
-    .psb-battery-level { width: 85%; height: 100%; background: #22c55e; border-radius: 1.5px; }
-    .psb-battery-cap { width: 2px; height: 5px; background: #fff; border-radius: 0 1.5px 1.5px 0; }
-
-    /* ── Header Mobile Khaki ── */
+    /* ── Header Khaki ── */
     .mob-prof-header {
         flex-shrink: 0;
         background: linear-gradient(145deg, var(--khaki-darker) 0%, var(--khaki-dark) 55%, var(--khaki-primary) 100%);
@@ -387,42 +342,10 @@
     }
     .mbn-fab:active { transform: scale(0.94); }
 </style>
+@include('partials.citizen-responsive-css')
 
 <div class="mob-shell">
-    {{-- Status Bar Ponsel --}}
-    <div class="phone-status-bar">
-        <div class="psb-clock" id="phone-clock">{{ now()->format('H:i') }}</div>
-        <div class="psb-notch">
-            <span class="psb-speaker"></span>
-            <span class="psb-camera-dot"></span>
-        </div>
-        <div class="psb-indicators">
-            <span class="psb-signal" title="Sinyal 5G">
-                <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor">
-                    <rect x="0" y="8" width="2" height="3" rx="0.5"/>
-                    <rect x="3.2" y="6" width="2" height="5" rx="0.5"/>
-                    <rect x="6.4" y="4" width="2" height="7" rx="0.5"/>
-                    <rect x="9.6" y="2" width="2" height="9" rx="0.5"/>
-                    <rect x="12.8" y="0" width="2" height="11" rx="0.5"/>
-                </svg>
-                <span class="psb-net-type">5G</span>
-            </span>
-            <span class="psb-wifi" title="Wi-Fi">
-                <svg width="14" height="11" viewBox="0 0 16 12" fill="currentColor">
-                    <path d="M8 9.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-4.24-3.53a6 6 0 0 1 8.48 0l-1.41 1.41a4 4 0 0 0-5.66 0L3.76 5.97zm-2.83-2.83a10 10 0 0 1 14.14 0l-1.41 1.41a8 8 0 0 0-11.32 0L.93 3.14z"/>
-                </svg>
-            </span>
-            <div class="psb-battery-unit" title="Baterai 98%">
-                <span class="psb-battery-text">98%</span>
-                <div class="psb-battery-outline">
-                    <div class="psb-battery-level"></div>
-                </div>
-                <div class="psb-battery-cap"></div>
-            </div>
-        </div>
-    </div>
-
-    {{-- Header Mobile Khaki --}}
+    {{-- Header Khaki --}}
     <header class="mob-prof-header">
         <div class="mob-prof-topbar">
             <a href="{{ route('profil') }}" class="mob-prof-back" title="Kembali ke Profil">

@@ -68,111 +68,7 @@
         }
     }
 
-    /* ── Status Bar Ponsel (Diam Permanen di Atas, Tidak Gerak Saat Scroll) ── */
-    .phone-status-bar {
-        width: 100%;
-        height: 38px;
-        min-height: 38px;
-        padding: 6px 16px 2px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 0.75rem;
-        font-weight: 700;
-        color: #ffffff;
-        background: var(--khaki-dark);
-        position: relative;
-        flex-shrink: 0;
-        z-index: 100;
-        user-select: none;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    }
-    .psb-clock {
-        font-weight: 800;
-        font-size: 0.82rem;
-        letter-spacing: -0.02em;
-        min-width: 44px;
-    }
-    .psb-notch {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        top: 6px;
-        width: 96px;
-        height: 22px;
-        background: #17130e;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        box-shadow: inset 0 1px 2px rgba(0,0,0,0.6);
-    }
-    .psb-speaker {
-        width: 32px;
-        height: 3.5px;
-        background: #2b251d;
-        border-radius: 3px;
-    }
-    .psb-camera-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #0d1a2d;
-        border: 1.5px solid #201a14;
-        box-shadow: inset 0 0 2px #3b82f6;
-    }
-    .psb-indicators {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-    }
-    .psb-signal {
-        display: inline-flex;
-        align-items: center;
-        gap: 2px;
-    }
-    .psb-net-type {
-        font-size: 0.65rem;
-        font-weight: 900;
-        line-height: 1;
-    }
-    .psb-wifi {
-        display: inline-flex;
-        align-items: center;
-    }
-    .psb-battery-unit {
-        display: inline-flex;
-        align-items: center;
-        gap: 3px;
-    }
-    .psb-battery-text {
-        font-size: 0.68rem;
-        font-weight: 800;
-    }
-    .psb-battery-outline {
-        width: 22px;
-        height: 11px;
-        border: 1.5px solid #ffffff;
-        border-radius: 3.5px;
-        padding: 1px;
-        display: flex;
-        align-items: center;
-    }
-    .psb-battery-level {
-        width: 85%;
-        height: 100%;
-        background: #22c55e;
-        border-radius: 1.5px;
-    }
-    .psb-battery-cap {
-        width: 2px;
-        height: 5px;
-        background: #ffffff;
-        border-radius: 0 1.5px 1.5px 0;
-    }
-
-    /* ── Area Konten yang Bisa di-Scroll di Bawah Status Bar ── */
+    /* ── Area Konten ── */
     .mob-scroll-area {
         flex: 1;
         overflow-y: auto;
@@ -765,56 +661,6 @@
     .mbn-icon { font-size: 1.25rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
     .mbn-icon svg { display: block; }
 
-    /* ── Tombol Navigasi Virtual Ponsel (Android 3-Button Bar) ── */
-    .phone-nav-bar {
-        flex-shrink: 0;
-        width: 100%;
-        height: 42px;
-        min-height: 42px;
-        background: #17130e;
-        display: flex;
-        align-items: center;
-        justify-content: space-around;
-        z-index: 100;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        position: relative;
-    }
-    @media (min-width: 481px) {
-        .phone-nav-bar {
-            border-bottom-left-radius: 35px;
-            border-bottom-right-radius: 35px;
-        }
-    }
-    .pnb-key {
-        background: none;
-        border: none;
-        color: #d1c7bc;
-        padding: 8px 24px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 8px;
-        transition: background 0.15s, color 0.15s;
-        text-decoration: none;
-    }
-    .pnb-key:hover, .pnb-key:active {
-        background: rgba(255, 255, 255, 0.15);
-        color: #ffffff;
-    }
-    .pnb-home-circle {
-        width: 13px;
-        height: 13px;
-        border-radius: 50%;
-        border: 2px solid currentColor;
-    }
-    .pnb-recent-square {
-        width: 12px;
-        height: 12px;
-        border-radius: 2.5px;
-        border: 2px solid currentColor;
-    }
-
     /* ── Camera Modal ── */
     .cam-modal {
         display: none; position: fixed; inset: 0; z-index: 200;
@@ -847,43 +693,11 @@
     }
     #cam-canvas { display: none; }
 </style>
+@include('partials.citizen-responsive-css')
 
 <div class="mob-shell">
 
-    {{-- Status Bar Ponsel (Diam Permanen di Atas, Tidak Gerak Saat Scroll) --}}
-    <div class="phone-status-bar">
-        <div class="psb-clock" id="phone-clock">{{ now()->format('H:i') }}</div>
-        <div class="psb-notch">
-            <span class="psb-speaker"></span>
-            <span class="psb-camera-dot"></span>
-        </div>
-        <div class="psb-indicators">
-            <span class="psb-signal" title="Sinyal 5G">
-                <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor">
-                    <rect x="0" y="8" width="2" height="3" rx="0.5"/>
-                    <rect x="3.2" y="6" width="2" height="5" rx="0.5"/>
-                    <rect x="6.4" y="4" width="2" height="7" rx="0.5"/>
-                    <rect x="9.6" y="2" width="2" height="9" rx="0.5"/>
-                    <rect x="12.8" y="0" width="2" height="11" rx="0.5"/>
-                </svg>
-                <span class="psb-net-type">5G</span>
-            </span>
-            <span class="psb-wifi" title="Wi-Fi">
-                <svg width="14" height="11" viewBox="0 0 16 12" fill="currentColor">
-                    <path d="M8 9.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-4.24-3.53a6 6 0 0 1 8.48 0l-1.41 1.41a4 4 0 0 0-5.66 0L3.76 5.97zm-2.83-2.83a10 10 0 0 1 14.14 0l-1.41 1.41a8 8 0 0 0-11.32 0L.93 3.14z"/>
-                </svg>
-            </span>
-            <div class="psb-battery-unit" title="Baterai 98%">
-                <span class="psb-battery-text">98%</span>
-                <div class="psb-battery-outline">
-                    <div class="psb-battery-level"></div>
-                </div>
-                <div class="psb-battery-cap"></div>
-            </div>
-        </div>
-    </div>
-
-    {{-- Area Konten yang Bisa di-Scroll di Bawah Status Bar --}}
+    {{-- Area Konten --}}
     <div class="mob-scroll-area">
 
         {{-- Khaki Header --}}
@@ -1997,21 +1811,6 @@
         </a>
     </nav>
 
-    {{-- Tombol Navigasi Virtual Ponsel (Android 3-Button Navigation) --}}
-    <div class="phone-nav-bar">
-        <button type="button" class="pnb-key" onclick="if(window.history.length > 1){ window.history.back(); } else { window.location.href='{{ route('masyarakat.dashboard') }}'; }" title="Kembali (Back)" aria-label="Kembali">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-        </button>
-        <a href="{{ route('masyarakat.dashboard') }}" class="pnb-key" title="Beranda (Home)" aria-label="Beranda">
-            <span class="pnb-home-circle"></span>
-        </a>
-        <button type="button" class="pnb-key" onclick="alert('PATEN SPACE Mobile - Sistem online terhubung ke Kecamatan Jatisari.')" title="Recent Apps" aria-label="Aplikasi Terakhir">
-            <span class="pnb-recent-square"></span>
-        </button>
-    </div>
-
 </div>
 
 {{-- Camera Modal --}}
@@ -2408,16 +2207,5 @@ document.getElementById('mob-form').addEventListener('submit', function(e) {
     btn.disabled = true;
     btn.innerHTML = '<span>⏳</span> Mengirim...';
 });
-
-function updatePhoneClock() {
-    const el = document.getElementById('phone-clock');
-    if (!el) return;
-    const now = new Date();
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    el.textContent = `${hours}:${minutes}`;
-}
-setInterval(updatePhoneClock, 30000);
-updatePhoneClock();
 </script>
 @endsection
