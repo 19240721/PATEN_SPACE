@@ -111,7 +111,7 @@ class RoleBasedApplicationFlowTest extends TestCase
             ->assertRedirect(route('camat.dashboard'));
     }
 
-    public function test_staff_login_endpoint_rejects_masyarakat_accounts(): void
+    public function test_staff_login_endpoint_allows_all_roles_and_redirects_by_role(): void
     {
         $citizen = User::factory()->create([
             'email' => 'warga-login@example.test',
@@ -119,13 +119,48 @@ class RoleBasedApplicationFlowTest extends TestCase
             'role' => 'masyarakat',
         ]);
 
-        $this->withSession(['login_captcha' => 'ABC'])
+        $petugas = User::factory()->create([
+            'email' => 'petugas-via-login@example.test',
+            'password' => 'Paten@12345',
+            'role' => 'petugas',
+        ]);
+
+        $camat = User::factory()->create([
+            'email' => 'camat-via-login@example.test',
+            'password' => 'Paten@12345',
+            'role' => 'camat',
+        ]);
+
+        $this->withSession([
+            'login_captcha' => 'ABC',
+            'url.intended' => route('petugas.dashboard'),
+        ])
             ->post(route('login.store'), [
                 'email' => $citizen->email,
                 'password' => 'Paten@12345',
                 'captcha' => 'ABC',
             ])
-            ->assertSessionHasErrors('email');
+            ->assertRedirect(route('masyarakat.dashboard'));
+
+        auth()->logout();
+
+        $this->withSession(['login_captcha' => 'ABC'])
+            ->post(route('login.store'), [
+                'email' => $petugas->email,
+                'password' => 'Paten@12345',
+                'captcha' => 'ABC',
+            ])
+            ->assertRedirect(route('petugas.dashboard'));
+
+        auth()->logout();
+
+        $this->withSession(['login_captcha' => 'ABC'])
+            ->post(route('login.store'), [
+                'email' => $camat->email,
+                'password' => 'Paten@12345',
+                'captcha' => 'ABC',
+            ])
+            ->assertRedirect(route('camat.dashboard'));
     }
 
     public function test_masyarakat_application_is_added_to_the_petugas_queue(): void

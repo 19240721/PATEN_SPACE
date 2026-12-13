@@ -58,15 +58,15 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        return $this->authenticate($request, ['petugas', 'camat', 'operator', 'admin']);
+        return $this->authenticate($request);
     }
 
     public function loginCitizen(Request $request)
     {
-        return $this->authenticate($request, ['masyarakat', 'petugas', 'camat', 'operator', 'admin']);
+        return $this->authenticate($request);
     }
 
-    private function authenticate(Request $request, array $allowedRoles)
+    private function authenticate(Request $request)
     {
         $credentials = $request->validate([
             'email' => ['required', 'email'],
@@ -82,7 +82,7 @@ class AuthController extends Controller
         }
 
         unset($credentials['captcha']);
-        $credentials['role'] = fn ($query) => $query->whereIn('role', $allowedRoles);
+        $credentials['role'] = fn ($query) => $query->whereIn('role', ['masyarakat', 'petugas', 'camat', 'operator', 'admin']);
 
         if (!Auth::attempt($credentials, $request->boolean('remember'))) {
             return back()
@@ -97,10 +97,17 @@ class AuthController extends Controller
         if ($intended !== '') {
             $path = ltrim((string) parse_url($intended, PHP_URL_PATH), '/');
             $isCitizenIntended = str_starts_with($path, 'masyarakat') || str_starts_with($path, 'permohonan');
+            $isCamatIntended = str_starts_with($path, 'camat');
+            $isPetugasIntended = str_starts_with($path, 'petugas')
+                || str_starts_with($path, 'pendaftaran')
+                || str_starts_with($path, 'semua-data')
+                || str_starts_with($path, 'laporan');
 
             if ($user?->role === 'masyarakat' && ! $isCitizenIntended && $path !== '' && $path !== 'dashboard') {
                 $request->session()->forget('url.intended');
-            } elseif ($user?->role !== 'masyarakat' && $isCitizenIntended) {
+            } elseif ($user?->role === 'camat' && ($isCitizenIntended || $isPetugasIntended)) {
+                $request->session()->forget('url.intended');
+            } elseif (! in_array($user?->role, ['masyarakat', 'camat'], true) && ($isCitizenIntended || $isCamatIntended)) {
                 $request->session()->forget('url.intended');
             }
         }
