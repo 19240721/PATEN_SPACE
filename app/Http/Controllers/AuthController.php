@@ -63,7 +63,7 @@ class AuthController extends Controller
 
     public function loginCitizen(Request $request)
     {
-        return $this->authenticate($request, ['masyarakat']);
+        return $this->authenticate($request, ['masyarakat', 'petugas', 'camat', 'operator', 'admin']);
     }
 
     private function authenticate(Request $request, array $allowedRoles)
@@ -91,6 +91,20 @@ class AuthController extends Controller
         }
 
         $request->session()->regenerate();
+
+        $user = Auth::user();
+        $intended = (string) $request->session()->get('url.intended', '');
+        if ($intended !== '') {
+            $path = ltrim((string) parse_url($intended, PHP_URL_PATH), '/');
+            $isCitizenIntended = str_starts_with($path, 'masyarakat') || str_starts_with($path, 'permohonan');
+
+            if ($user?->role === 'masyarakat' && ! $isCitizenIntended && $path !== '' && $path !== 'dashboard') {
+                $request->session()->forget('url.intended');
+            } elseif ($user?->role !== 'masyarakat' && $isCitizenIntended) {
+                $request->session()->forget('url.intended');
+            }
+        }
+
         return redirect()->intended(route($this->dashboardRouteForAuthenticatedUser()));
     }
 
@@ -130,7 +144,11 @@ class AuthController extends Controller
 
     private function dashboardRouteForAuthenticatedUser(): string
     {
-        return Auth::user()?->role === 'camat' ? 'camat.dashboard' : 'dashboard';
+        return match (Auth::user()?->role) {
+            'camat' => 'camat.dashboard',
+            'masyarakat' => 'masyarakat.dashboard',
+            default => 'petugas.dashboard',
+        };
     }
 
     // ---------- Forgot Password ----------

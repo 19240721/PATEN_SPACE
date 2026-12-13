@@ -59,21 +59,56 @@ class RoleBasedApplicationFlowTest extends TestCase
             ->assertSee('/images/paten-building.jpg');
     }
 
-    public function test_citizen_login_endpoint_rejects_staff_accounts(): void
+    public function test_citizen_login_endpoint_allows_all_roles_and_redirects_by_role(): void
     {
+        $citizen = User::factory()->create([
+            'email' => 'warga-multi@example.test',
+            'password' => 'Paten@12345',
+            'role' => 'masyarakat',
+        ]);
+
         $petugas = User::factory()->create([
             'email' => 'petugas-login@example.test',
             'password' => 'Paten@12345',
             'role' => 'petugas',
         ]);
 
+        $camat = User::factory()->create([
+            'email' => 'camat-login@example.test',
+            'password' => 'Paten@12345',
+            'role' => 'camat',
+        ]);
+
         $this->withSession(['login_captcha' => 'ABC'])
+            ->post(route('login.citizen.store'), [
+                'email' => $citizen->email,
+                'password' => 'Paten@12345',
+                'captcha' => 'ABC',
+            ])
+            ->assertRedirect(route('masyarakat.dashboard'));
+
+        auth()->logout();
+
+        $this->withSession([
+            'login_captcha' => 'ABC',
+            'url.intended' => route('masyarakat.permohonan.create'),
+        ])
             ->post(route('login.citizen.store'), [
                 'email' => $petugas->email,
                 'password' => 'Paten@12345',
                 'captcha' => 'ABC',
             ])
-            ->assertSessionHasErrors('email');
+            ->assertRedirect(route('petugas.dashboard'));
+
+        auth()->logout();
+
+        $this->withSession(['login_captcha' => 'ABC'])
+            ->post(route('login.citizen.store'), [
+                'email' => $camat->email,
+                'password' => 'Paten@12345',
+                'captcha' => 'ABC',
+            ])
+            ->assertRedirect(route('camat.dashboard'));
     }
 
     public function test_staff_login_endpoint_rejects_masyarakat_accounts(): void
