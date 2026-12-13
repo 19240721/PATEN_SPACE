@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $citizenLogin ? 'Login - PATEN SPACE' : 'Login Petugas & Camat - PATEN SPACE')
+@section('title', 'Login - PATEN SPACE')
 
 @section('content')
 <style>
@@ -860,19 +860,10 @@
             </form>
 
             @if ($citizenLogin)
-                <p class="login-help">Belum punya akun? <a href="{{ route('account.register') }}">Daftar akun masyarakat</a></p>
+                <p class="login-help">Belum punya akun? <a href="{{ route('account.register') }}">Daftar akun</a></p>
                 <div style="margin-top: 12px; text-align: center;">
                     <a href="{{ route('masyarakat.dashboard') }}" style="display: inline-block; background: var(--khaki-soft); color: var(--khaki-darker); border: 1px solid var(--khaki-border); padding: 8px 16px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; text-decoration: none;">
-                        &larr; Masuk ke Dashboard Masyarakat (Tanpa Login)
-                    </a>
-                </div>
-                <div style="margin-top: 14px; text-align: center;">
-                    <a href="{{ route('login') }}" style="color: #796743; font-size: 0.74rem; font-weight: 700; text-decoration: none;">Login Petugas / Camat &rarr;</a>
-                </div>
-            @else
-                <div style="margin-top: 18px; text-align: center;">
-                    <a href="{{ route('masyarakat.dashboard') }}" style="display: inline-block; width: 100%; box-sizing: border-box; background: #8a6c42; color: #ffffff; padding: 12px 18px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15); text-align: center; transition: background 0.2s;">
-                        🌐 Buka Dashboard Masyarakat (Tanpa Login) &rarr;
+                        &larr; Kembali ke Beranda
                     </a>
                 </div>
             @endif
