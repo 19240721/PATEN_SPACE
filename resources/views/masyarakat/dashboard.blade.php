@@ -634,7 +634,7 @@
 
         <div class="mob-greeting">
             <div class="mob-greeting-sub">Selamat datang,</div>
-            <div class="mob-greeting-name">{{ auth()->user()?->name ?? 'Warga Masyarakat' }}</div>
+            <div class="mob-greeting-name">{{ auth()->user()?->name ?? 'Warga Jatisari' }}</div>
             <div class="mob-header-footer">
                 <div class="mob-date-badge">
                     <span>📅</span>

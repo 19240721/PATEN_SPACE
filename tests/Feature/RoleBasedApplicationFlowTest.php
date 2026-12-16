@@ -603,6 +603,8 @@ class RoleBasedApplicationFlowTest extends TestCase
         $response = $this->get(route('masyarakat.dashboard'));
         $response->assertOk()
             ->assertSee('PATENSPACE')
+            ->assertSee('Warga Jatisari')
+            ->assertDontSee('Warga Masyarakat')
             ->assertSee(route('login.citizen'))
             ->assertSee('Masuk');
 
